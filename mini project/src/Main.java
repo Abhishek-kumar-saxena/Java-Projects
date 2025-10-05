@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 abstract class Person
 {
     private String name;
@@ -51,7 +53,8 @@ class Student extends Person
 
     // Polymorphism: overriding abstract method
     @Override
-    public void displayDetails() {
+    public void displayDetails()
+    {
         System.out.println("---- Student Details ----");
         System.out.println("Name: " + get_name());
         System.out.println("Age: " + get_age());
@@ -60,24 +63,56 @@ class Student extends Person
     }
 }
 
-class Admission_Fees
-{
-    private int Fees;
+class Teacher extends Person {
+    private String subject;
 
-    Admission_Fees(int Fees)
-    {
-        this.Fees=Fees;
+    Teacher(String name, int age, String email, String subject) {
+        super(name, age, email);
+        this.subject = subject;
     }
-    void Check()
+
+    public String getSubject() {
+        return subject;
+    }
+
+    @Override
+    public void displayDetails() {
+        System.out.println("---- Teacher Details ----");
+        System.out.println("Name: " + get_name());
+        System.out.println("Age: " + get_age());
+        System.out.println("Email: " + get_email());
+        System.out.println("Subject: " + getSubject());
+    }
+}
+
+interface Admission_Fees
+{
+   public void Check();
+}
+
+class Fees implements Admission_Fees {
+    private int fees;
+    private boolean checking;
+
+    Fees(int fees) {
+        this.fees = fees;
+        this.checking= fees >= 1000;
+    }
+
+    public boolean check_fees_is_paid() {
+        return checking;
+    }
+    @Override
+    public void Check()
     {
-        if(Fees>=10000)
+        if (checking)
         {
-            System.out.println("Total Amount Paid.");
-            System.out.println("\n🎉 Admission Successful! Welcome!");
+            System.out.println("Amount Paid.");
+            System.out.println("\n🎉 Successful! Welcome!");
         }
         else
         {
-            System.out.println("Please Complete the Admission Fees");
+            System.out.println("Please Complete the Course Fees");
         }
     }
 }
@@ -85,13 +120,34 @@ class Admission_Fees
 public class Main {
     public static void main(String[] args)
     {
-        Student obj1 = new Student("Abhishek Kumar Saxena",20,"joy@gmail.com","BTECH(Computer Science)");
+        Scanner sc = new Scanner(System.in);
 
-        System.out.println("=== Admission Details ===");
+        System.out.print("Enter Your Full Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Your Age: ");
+        int age = sc.nextInt();
+        sc.nextLine();
+
+
+        System.out.print("Enter Your Email: ");
+        String email = sc.nextLine();
+
+        System.out.print("Enter Course Applied: ");
+        String course = sc.nextLine();
+
+        System.out.println("Course Fees: 1000");
+
+        System.out.print("Please Pay Course Fees: ");
+        int fees = sc.nextInt();
+
+        Student obj1 = new Student(name, age, email, course);
+        Teacher obj2 = new Teacher("Chetan Dhakad Sir",25,"Chetan@gmail.com","Java Programming Language");
+        Fees obj3 = new Fees(fees);
+
+        System.out.println("\n=== Admission Details ===");
         obj1.displayDetails();
-
-        Admission_Fees obj2 = new Admission_Fees(10000);
-        obj2.Check();
+        obj2.displayDetails();
+        obj3.Check();
     }
 }
-
